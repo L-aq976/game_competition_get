@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h2>焦点比赛</h2>
+  <div class="game-panels">
+    <section class="game-panel game-panel-hok">
+      <h3>王者荣耀</h3>
+      {% set game_matches = focus_matches.get("hok", []) %}
+      {% if game_matches %}
+      <div class="card-list card-list-2">
+      {% for m in game_matches %}
+      <article class="card">
+        <div class="row">
+          <span class="tag">{{ m.game }}</span>
+          <span class="status-badge status-{{ m.status }}">{{ m.status }}</span>
+        </div>
+        <h3>{{ m.event_name }}</h3>
+        <p>{{ m.team_a.name if m.team_a else "TBD" }} vs {{ m.team_b.name if m.team_b else "TBD" }}</p>
+        <p>比分: {{ m.score_a }} - {{ m.score_b }}</p>
+        <p class="muted">{{ m.start_time }}</p>
+        {% if m.source_url %}<a href="{{ m.source_url }}" target="_blank" rel="noreferrer">来源</a>{% endif %}
+      </article>
+      {% endfor %}
+      </div>
+      {% else %}
+      <p>暂无比赛数据</p>
+      {% endif %}
+    </section>
+
+    <section class="game-panel game-panel-valorant">
+      <h3>无畏契约</h3>
+      {% set game_matches = focus_matches.get("valorant", []) %}
+      {% if game_matches %}
+      <div class="card-list card-list-2">
+      {% for m in game_matches %}
+      <article class="card">
+        <div class="row">
+          <span class="tag">{{ m.game }}</span>
+          <span class="status-badge status-{{ m.status }}">{{ m.status }}</span>
+        </div>
+        <h3>{{ m.event_name }}</h3>
+        <p>{{ m.team_a.name if m.team_a else "TBD" }} vs {{ m.team_b.name if m.team_b else "TBD" }}</p>
+        <p>比分: {{ m.score_a }} - {{ m.score_b }}</p>
+        <p class="muted">{{ m.start_time }}</p>
+        {% if m.source_url %}<a href="{{ m.source_url }}" target="_blank" rel="noreferrer">来源</a>{% endif %}
+      </article>
+      {% endfor %}
+      </div>
+      {% else %}
+      <p>暂无比赛数据</p>
+      {% endif %}
+    </section>
+  </div>
+</section>
+
+<section>
+  <h2>最新资讯</h2>
+  <div class="news-feed">
+    {% for n in news_list %}
+    <article class="news-item">
+      <div class="news-main">
+        <div class="news-meta-row">
+          <span class="tag">{{ n.game }}</span>
+          <span class="news-source">{{ n.source }}</span>
+        </div>
+        <h3 class="news-title">{{ n.title }}</h3>
+        <p class="news-summary">{{ n.summary or "暂无摘要" }}</p>
+      </div>
+
+      <aside class="news-side">
+        <p class="muted">发布时间: {{ n.published_at or "未知" }}</p>
+        <a class="news-link" href="{{ n.url }}" target="_blank" rel="noreferrer">查看原文</a>
+      </aside>
+    </article>
+    {% else %}
+    <p>暂无资讯数据</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

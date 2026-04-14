@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {% if web_auto_refresh_seconds and web_auto_refresh_seconds > 0 %}
+  <meta http-equiv="refresh" content="{{ web_auto_refresh_seconds }}" />
+  {% endif %}
+  <title>{{ title or "Game Competition Hub" }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Game Competition Hub</h1>
+      <nav>
+        <a href="/">首页</a>
+        <a href="/matches">比赛</a>
+        <a href="/news">资讯</a>
+        <a href="/docs" target="_blank" rel="noreferrer">API文档</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

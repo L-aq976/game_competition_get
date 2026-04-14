@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h2>资讯列表</h2>
+  <p class="muted">最近同步: {{ latest_sync or "暂无" }}</p>
+  <div class="news-feed">
+    {% for n in news_list %}
+    <article class="news-item">
+      <div class="news-main">
+        <div class="news-meta-row">
+          <span class="tag">{{ n.game }}</span>
+          <span class="news-source">{{ n.source }}</span>
+        </div>
+        <h3 class="news-title">{{ n.title }}</h3>
+        <p class="news-summary">{{ n.summary or "暂无摘要" }}</p>
+      </div>
+
+      <aside class="news-side">
+        <p class="muted">发布时间: {{ n.published_at or "未知" }}</p>
+        <a class="news-link" href="{{ n.url }}" target="_blank" rel="noreferrer">查看原文</a>
+      </aside>
+    </article>
+    {% else %}
+    <p>暂无资讯数据</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
